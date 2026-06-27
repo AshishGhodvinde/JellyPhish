@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "JellyPhish - AI Phishing Protection",
+  "version": "1.0.0",
+  "description": "Real-time AI/ML phishing detection and prevention system",
+  
+  "icons": {
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "webNavigation",
+    "downloads",
+    "notifications",
+    "alarms",
+    "contextMenus"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "JellyPhish Protection",
+    "default_icon": {
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*", "https://outlook.live.com/*", "https://outlook.office.com/*"],
+      "js": [
+        "content_scripts/email_click_listener.js", 
+        "content_scripts/auto_scan/email_auto_scan.js",
+        "content_scripts/hover_detector.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["https://mail.google.com/*", "https://outlook.live.com/*", "https://outlook.office.com/*"],
+      "js": [
+        "content_scripts/link_interceptor.js", 
+        "content_scripts/hover_detector.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html", 
+        "blocked.js", 
+        "url_validator.js", 
+        "performance_cache.js", 
+        "url_analyzer.js", 
+        "models/*",
+        "src/features/*",
+        "src/inference/*",
+        "src/rules/*",
+        "src/explainability/*",
+        "src/storage/*",
+        "src/config/*",
+        "popup.html",
+        "report.html",
+        "report.js",
+        "content_scripts/jellyphish_ui.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

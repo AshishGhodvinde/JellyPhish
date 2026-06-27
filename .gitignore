@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large data files
+data_store.json
+*.db
+*.log
+
+# Test files
+test_*.py
+test_*.html
+test_*.js
+*_test.py
+*_test.html
+*_test.js
+
+# Debug files
+debug_*.py
+debug_*.js
+debug_*.html
+
+# Reports and temporary files
+*.pdf
+*_report.json
+*_summary.md
+
+# ML Models (keep only .pkl files in ml_models/)
+backend/ml_models/
+extension/models/
+
+# Logs
+logs/
+backend/logs/

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JellyPhish Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* GitHub Dark Theme Colors */
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1f242c;
+            --bg-quaternary: #2d333b;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --text-tertiary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-yellow: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #a371f7;
+            --accent-orange: #f0883e;
+            
+            /* Component Colors */
+            --button-primary: #238636;
+            --button-primary-hover: #2ea043;
+            --button-secondary: #21262d;
+            --button-secondary-hover: #30363d;
+            --button-danger: #da3633;
+            --button-danger-hover: #f85149;
+            --button-success: #238636;
+            --button-success-hover: #2ea043;
+        }
+
+        body {
+            width: 500px;
+            min-height: 400px;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: var(--accent-blue);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.25px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-title i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-description {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .radio-option:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .radio-option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .radio-description {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-quaternary);
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: var(--text-secondary);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-blue);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+            background-color: white;
+        }
+
+        .button {
+            background: var(--button-primary);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button i {
+            margin-right: 8px;
+        }
+
+        .button:hover {
+            background: var(--button-primary-hover);
+            border-color: rgba(240, 246, 252, 0.3);
+        }
+
+        .button:active {
+            transform: translateY(1px);
+        }
+
+        .button.secondary {
+            background: var(--button-secondary);
+        }
+
+        .button.secondary:hover {
+            background: var(--button-secondary-hover);
+        }
+
+        .button.danger {
+            background: var(--button-danger);
+        }
+
+        .button.danger:hover {
+            background: var(--button-danger-hover);
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: rgba(46, 160, 67, 0.15);
+            border: 1px solid rgba(46, 160, 67, 0.4);
+            color: var(--accent-green);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🪼</div>
+        <h1 class="title">JellyPhish Settings</h1>
+        <div class="subtitle">Configure your phishing protection preferences</div>
+    </div>
+
+    <div class="container">
+        <div id="status-message" class="status success" style="display: none;">
+            Settings saved successfully!
+        </div>
+
+        <!-- Detection Sensitivity -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-sliders-h"></i>
+                <span>Detection Sensitivity</span>
+            </div>
+            <div class="form-group">
+                <div class="form-label">Sensitivity Level</div>
+                <div class="radio-group">
+                    <label class="radio-option" id="safe-option">
+                        <input type="radio" name="sensitivity" value="safe">
+                        <div class="radio-label">Safe</div>
+                        <div class="radio-description">Minimal alerts, only high-confidence threats</div>
+                    </label>
+                    <label class="radio-option" id="standard-option">
+                        <input type="radio" name="sensitivity" value="standard">
+                        <div class="radio-label">Standard</div>
+                        <div class="radio-description">Balanced detection and user experience</div>
+                    </label>
+                    <label class="radio-option" id="strict-option">
+                        <input type="radio" name="sensitivity" value="strict">
+                        <div class="radio-label">Strict</div>
+                        <div class="radio-description">Aggressive detection, more alerts</div>
+                    </label>
+                </div>
+                <div class="form-description">
+                    Adjust how sensitive JellyPhish is at detecting potential threats.
+                </div>
+            </div>
+        </div>
+
+        <!-- Automatic Features -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-cogs"></i>
+                <span>Automatic Features</span>
+            </div>
+            <div class="form-group">
+                <div class="form-label">Email Auto-Scan</div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="auto-scan-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <div class="form-description">
+                    Automatically scan emails for phishing indicators without manual input.
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="form-label">Link Intercept</div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="link-intercept-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <div class="form-description">
+                    Intercept and analyze links before navigation to prevent phishing clicks.
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="form-label">Hover Detection</div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="hover-detection-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <div class="form-description">
+                    Show risk information when hovering over links or right-clicking.
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Settings -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-shield-alt"></i>
+                <span>Privacy Settings</span>
+            </div>
+            <div class="form-group">
+                <div class="form-label">Send Anonymized Threat Data</div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="send-data-toggle">
+                    <span class="slider"></span>
+                </label>
+                <div class="form-description">
+                    Help improve phishing detection by sending anonymized threat data.
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <button class="button" id="save-settings">
+            <i class="fas fa-save"></i>
+            Save Settings
+        </button>
+    </div>
+
+    <div class="footer">
+        JellyPhish v1.0.0 • AI-Powered Phishing Protection
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

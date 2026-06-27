@@ -1,0 +1,39 @@
+graph LR
+    A[User Interaction] --> B[Extension Capture]
+    B --> C[Data Extraction]
+    C --> D{Risk Level}
+    D -->|Low| E[Allow Navigation]
+    D -->|Medium| F[Local Analysis]
+    D -->|High| G[Backend Analysis]
+    
+    F --> H{Local Risk}
+    H -->|Safe| E
+    H -->|Risky| I[Show Warning]
+    
+    G --> J[Threat Intel]
+    G --> K[ML Analysis]
+    G --> L[Sandbox Execution]
+    
+    J --> M[Fusion Engine]
+    K --> M
+    L --> M
+    
+    M --> N[Risk Scoring]
+    N --> O{Final Risk}
+    O -->|Low| E
+    O -->|Medium| P[Warning Tooltip]
+    O -->|High| Q[Blocking Page]
+    
+    Q --> R[Forensic Report]
+    R --> S[PDF/JSON Export]
+    R --> T[Blockchain Log]
+    
+    P --> U[Detailed View]
+    U --> R
+    
+    style A fill:#4285f4
+    style E fill:#34a853
+    style I fill:#fbbc04
+    style Q fill:#ea4335
+    style R fill:#9c27b0
+    style T fill:#00acc1

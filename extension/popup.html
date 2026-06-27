@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JellyPhish - AI Phishing Protection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* GitHub Dark Theme Colors */
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1f242c;
+            --bg-quaternary: #2d333b;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --text-tertiary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-yellow: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #a371f7;
+            --accent-orange: #f0883e;
+            
+            /* Component Colors */
+            --button-primary: #238636;
+            --button-primary-hover: #2ea043;
+            --button-secondary: #21262d;
+            --button-secondary-hover: #30363d;
+            --button-danger: #da3633;
+            --button-danger-hover: #f85149;
+            --button-success: #238636;
+            --button-success-hover: #2ea043;
+            
+            /* Status Colors */
+            --status-safe: rgba(46, 160, 67, 0.15);
+            --status-safe-border: rgba(46, 160, 67, 0.4);
+            --status-warning: rgba(187, 128, 9, 0.15);
+            --status-warning-border: rgba(187, 128, 9, 0.4);
+            --status-danger: rgba(248, 81, 73, 0.15);
+            --status-danger-border: rgba(248, 81, 73, 0.4);
+        }
+
+        body {
+            width: 400px;
+            min-height: 500px;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 36px;
+            margin-bottom: 8px;
+            color: var(--accent-blue);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.25px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-title i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        .button {
+            background: var(--button-primary);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button i {
+            margin-right: 8px;
+        }
+
+        .button:hover {
+            background: var(--button-primary-hover);
+            border-color: rgba(240, 246, 252, 0.3);
+        }
+
+        .button:active {
+            transform: translateY(1px);
+        }
+
+        .button.secondary {
+            background: var(--button-secondary);
+        }
+
+        .button.secondary:hover {
+            background: var(--button-secondary-hover);
+        }
+
+        .button.danger {
+            background: var(--button-danger);
+        }
+
+        .button.danger:hover {
+            background: var(--button-danger-hover);
+        }
+
+        .button.success {
+            background: var(--button-success);
+        }
+
+        .button.success:hover {
+            background: var(--button-success-hover);
+        }
+
+        .button.small {
+            padding: 6px 12px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .status.safe {
+            background: var(--status-safe);
+            border: 1px solid var(--status-safe-border);
+            color: var(--accent-green);
+        }
+
+        .status.warning {
+            background: var(--status-warning);
+            border: 1px solid var(--status-warning-border);
+            color: var(--accent-yellow);
+        }
+
+        .status.danger {
+            background: var(--status-danger);
+            border: 1px solid var(--status-danger-border);
+            color: var(--accent-red);
+        }
+
+        .results {
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+            background: var(--bg-tertiary);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid rgba(139, 148, 158, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid var(--accent-blue);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 11px;
+            color: var(--text-tertiary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .risk-score {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .risk-low {
+            background: var(--status-safe);
+            color: var(--accent-green);
+            border: 1px solid var(--status-safe-border);
+        }
+
+        .risk-medium {
+            background: var(--status-warning);
+            color: var(--accent-yellow);
+            border: 1px solid var(--status-warning-border);
+        }
+
+        .risk-high {
+            background: var(--status-danger);
+            color: var(--accent-red);
+            border: 1px solid var(--status-danger-border);
+        }
+
+        .verdict-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 8px 0;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+        }
+
+        .verdict-safe {
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .verdict-warning {
+            border-left: 3px solid var(--accent-yellow);
+        }
+
+        .verdict-danger {
+            border-left: 3px solid var(--accent-red);
+        }
+
+        .technical-bullets {
+            margin-top: 8px;
+            padding-left: 15px;
+        }
+
+        .technical-bullets li {
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+        }
+
+        .url-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .report-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .report-button {
+            flex: 1;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-quaternary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+
+        /* Custom checkbox styling */
+        input[type="checkbox"] {
+            accent-color: var(--accent-blue);
+        }
+
+        /* Link styling */
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🪼</div>
+        <h1 class="title">JellyPhish</h1>
+        <div class="subtitle">AI-Powered Phishing Protection</div>
+    </div>
+
+    <div class="container">
+        <!-- Quick Analysis -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-bolt"></i>
+                <span>Quick Analysis</span>
+            </div>
+            <button class="button" id="analyze-url-btn">
+                <i class="fas fa-link"></i>
+                Analyze Current URL
+            </button>
+            <button class="button secondary" id="analyze-text-btn">
+                <i class="fas fa-font"></i>
+                Analyze Selected Text
+            </button>
+            <button class="button secondary" id="resolve-target-btn" style="display: none;">
+                <i class="fas fa-crosshairs"></i>
+                Resolve Target
+            </button>
+        </div>
+
+        <!-- URL Input -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-search"></i>
+                <span>Check URL</span>
+            </div>
+            <input type="text" id="url-input" placeholder="Paste URL to check" class="url-input">
+            <button class="button" id="check-url-btn">
+                <i class="fas fa-shield-alt"></i>
+                Check URL
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analysis Results</span>
+            </div>
+            <div id="results-content" class="results">
+                <div class="status safe">
+                    ✅ Ready to analyze
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Report -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                <span>Forensic Reports</span>
+            </div>
+            <button class="button" id="download-report-btn" disabled>
+                <i class="fas fa-external-link-alt"></i>
+                View Detailed Report
+            </button>
+            <div class="report-buttons">
+                <button class="button success report-button" id="download-forensic-pdf-btn" disabled>
+                    <i class="fas fa-file-pdf"></i> PDF Report
+                </button>
+                <button class="button secondary report-button" id="download-forensic-json-btn" disabled>
+                    <i class="fas fa-file-code"></i> JSON Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Omni-Channel Protection -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-globe"></i>
+                <span>Omni-Channel Protection</span>
+            </div>
+            <button class="button small" id="start-omni-btn">
+                <i class="fas fa-play"></i>
+                Start Monitoring
+            </button>
+            <button class="button small secondary" id="stop-omni-btn">
+                <i class="fas fa-stop"></i>
+                Stop Monitoring
+            </button>
+            <button class="button small secondary" id="check-omni-status-btn">
+                <i class="fas fa-info-circle"></i>
+                Check Status
+            </button>
+            <div id="omni-status" style="margin-top: 10px; font-size: 11px; text-align: center; color: var(--text-tertiary);"></div>
+        </div>
+        
+        <!-- Performance Tools -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Performance Tools</span>
+            </div>
+            <button class="button small secondary" id="performance-stats-btn">
+                <i class="fas fa-chart-line"></i>
+                Show Performance Stats
+            </button>
+            <button class="button small danger" id="clear-cache-btn">
+                <i class="fas fa-trash"></i>
+                Clear Cache
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Powered by AI/ML Technology • v1.0.0
+    </div>
+
+    <script src="url_validator.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+/* JellyPhish UI Styles - Professional Security Assistant Experience */
+
+/* Enhanced Tooltip Styles */
+.jellyphish-enhanced-tooltip {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 320px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.jellyphish-enhanced-tooltip.low-risk {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border: 1px solid #a5d6a7;
+  color: #2e7d32;
+}
+
+.jellyphish-enhanced-tooltip.medium-risk {
+  background: linear-gradient(135deg, #fff8e1, #ffecb3);
+  border: 1px solid #ffe082;
+  color: #ff8f00;
+}
+
+.jellyphish-enhanced-tooltip.high-risk {
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  border: 1px solid #ef9a9a;
+  color: #c62828;
+}
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.tooltip-icon {
+  font-size: 16px;
+}
+
+.tooltip-title {
+  font-size: 14px;
+}
+
+.tooltip-content {
+  margin-bottom: 12px;
+}
+
+.tooltip-field {
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.tooltip-field strong {
+  display: inline-block;
+  width: 120px;
+  font-weight: 600;
+}
+
+.tooltip-reasons {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+}
+
+.tooltip-footer {
+  text-align: right;
+}
+
+.tooltip-details-link {
+  color: #1976d2;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tooltip-details-link:hover {
+  text-decoration: underline;
+}
+
+/* Alert Banner Styles */
+.jellyphish-alert-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000000;
+  transform: translateY(-100%);
+  animation: jellyphishSlideDown 0.3s ease-out forwards;
+  border-radius: 0 0 8px 8px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes jellyphishSlideDown {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.jellyphish-alert-banner.low-risk {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-bottom: 1px solid #a5d6a7;
+  color: #2e7d32;
+}
+
+.jellyphish-alert-banner.medium-risk {
+  background: linear-gradient(135deg, #fff8e1, #ffecb3);
+  border-bottom: 1px solid #ffe082;
+  color: #ff8f00;
+}
+
+.jellyphish-alert-banner.high-risk {
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  border-bottom: 1px solid #ef9a9a;
+  color: #c62828;
+}
+
+.jellyphish-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jellyphish-banner-icon {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.jellyphish-banner-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.jellyphish-banner-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.jellyphish-banner-details {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.jellyphish-banner-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.jellyphish-banner-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.3);
+  color: inherit;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.jellyphish-banner-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.jellyphish-banner-btn.dismiss {
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jellyphish-banner-btn.dismiss:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+/* Safe Email Label */
+.jellyphish-safe-label {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  background: rgba(46, 125, 50, 0.15);
+  color: #2e7d32;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: jellyphishFadeIn 0.3s ease-out;
+}
+
+@keyframes jellyphishFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tooltip Styles */
+.jellyphish-tooltip {
+  position: fixed;
+  background: rgba(30, 30, 40, 0.95);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  z-index: 1000001;
+  max-width: 320px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  word-wrap: break-word;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: jellyphishTooltipFadeIn 0.2s ease-out;
+  pointer-events: none;
+}
+
+@keyframes jellyphishTooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jellyphish-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.jellyphish-tooltip-icon {
+  font-size: 16px;
+}
+
+.jellyphish-tooltip-content {
+  line-height: 1.4;
+}
+
+.jellyphish-tooltip-risk-low {
+  color: #81c784;
+}
+
+.jellyphish-tooltip-risk-medium {
+  color: #ffb74d;
+}
+
+.jellyphish-tooltip-risk-high {
+  color: #e57373;
+}
+
+/* Suspicious Highlight */
+.jellyphish-suspicious-highlight {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #ef5350;
+  text-decoration-thickness: 2px;
+  cursor: help;
+}
+
+.jellyphish-suspicious-highlight:hover {
+  background-color: rgba(239, 83, 80, 0.1);
+}
+
+/* Link Confirmation Modal */
+.jellyphish-link-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000002;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: jellyphishModalFadeIn 0.3s ease-out;
+}
+
+@keyframes jellyphishModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.jellyphish-link-modal {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  animation: jellyphishModalScale 0.3s ease-out;
+}
+
+@keyframes jellyphishModalScale {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.jellyphish-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.jellyphish-modal-icon {
+  font-size: 24px;
+  color: #ef5350;
+}
+
+.jellyphish-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.jellyphish-modal-content {
+  margin-bottom: 24px;
+}
+
+.jellyphish-modal-domain {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.jellyphish-modal-risk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.jellyphish-modal-risk-score {
+  font-weight: 600;
+}
+
+.jellyphish-modal-reason {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.jellyphish-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.jellyphish-modal-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.jellyphish-modal-btn.proceed {
+  background: #4caf50;
+  color: white;
+}
+
+.jellyphish-modal-btn.proceed:hover {
+  background: #43a047;
+}
+
+.jellyphish-modal-btn.block {
+  background: #ef5350;
+  color: white;
+}
+
+.jellyphish-modal-btn.block:hover {
+  background: #e53935;
+}
+
+.jellyphish-modal-btn.cancel {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.jellyphish-modal-btn.cancel:hover {
+  background: #e0e0e0;
+}
+
+/* Contextual Status Indicator */
+.jellyphish-status-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  background: rgba(30, 30, 40, 0.9);
+  color: white;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 12px;
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: jellyphishStatusFadeIn 0.3s ease-out;
+}
+
+@keyframes jellyphishStatusFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jellyphish-status-icon {
+  animation: jellyphishPulse 1.5s infinite;
+}
+
+@keyframes jellyphishPulse {
+  0% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+/* Demo Mode Styles */
+.jellyphish-demo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  text-align: center;
+  z-index: 1000001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.jellyphish-demo-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.jellyphish-demo-toggle {
+  margin-left: 12px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.jellyphish-demo-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .jellyphish-alert-banner {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  
+  .jellyphish-banner-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .jellyphish-banner-actions {
+    align-self: flex-end;
+  }
+  
+  .jellyphish-tooltip {
+    max-width: 280px;
+    font-size: 12px;
+  }
+  
+  .jellyphish-link-modal {
+    padding: 20px;
+    margin: 20px;
+  }
+  
+  .jellyphish-modal-actions {
+    flex-direction: column;
+  }
+  
+  .jellyphish-modal-btn {
+    width: 100%;
+  }
+}

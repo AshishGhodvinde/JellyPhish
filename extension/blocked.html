@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Security Warning - JellyPhish</title>
+    <style>
+        /*! tailwindcss v3.3.3 | MIT License | https://tailwindcss.com */
+        *,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:before,:after{--tw-content:""}html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,Noto Color Emoji}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,[type=button],[type=reset],[type=submit]{-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}ol,ul,menu{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}button,[role=button]{cursor:pointer}:disabled{cursor:default}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]{display:none}
+        
+        /* Custom styles with GitHub Dark theme */
+        :root {
+            /* GitHub Dark Theme Colors */
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1f242c;
+            --bg-quaternary: #2d333b;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --text-tertiary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-yellow: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #a371f7;
+            --accent-orange: #f0883e;
+            
+            /* Component Colors */
+            --button-primary: #238636;
+            --button-primary-hover: #2ea043;
+            --button-secondary: #21262d;
+            --button-secondary-hover: #30363d;
+            --button-danger: #da3633;
+            --button-danger-hover: #f85149;
+            --button-warning: #bb8009;
+            --button-warning-hover: #d29922;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .collapsible {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .collapsible.expanded {
+            max-height: 1000px;
+            transition: max-height 0.5s ease-in;
+        }
+        
+        .modern-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+        
+        .modern-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modern-button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: var(--button-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--button-primary-hover);
+        }
+        
+        .btn-secondary {
+            background: var(--button-secondary);
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--button-secondary-hover);
+        }
+        
+        .btn-danger {
+            background: var(--button-danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: var(--button-danger-hover);
+        }
+        
+        .btn-warning {
+            background: var(--button-warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: var(--button-warning-hover);
+        }
+        
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+            margin: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, #da3633 0%, #f85149 100%);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-gradient::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxjaXJjbGUgY3g9IjEwIiBjeT0iMTAiIHI9IjAuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+            opacity: 0.1;
+        }
+        
+        .url-display {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .section {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .section.bg-blue {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: rgba(88, 166, 255, 0.3);
+        }
+        
+        .section.bg-yellow {
+            background: rgba(210, 153, 34, 0.1);
+            border-color: rgba(210, 153, 34, 0.3);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.5rem 0;
+        }
+        
+        .section-title {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-icon {
+            margin-right: 0.75rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+        
+        .section-icon.bg-blue {
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-blue);
+        }
+        
+        .section-icon.bg-gray {
+            background: rgba(139, 148, 158, 0.1);
+            color: var(--text-tertiary);
+        }
+        
+        .section-icon.bg-yellow {
+            background: rgba(210, 153, 34, 0.1);
+            color: var(--accent-yellow);
+        }
+        
+        .chevron {
+            transition: transform 0.3s ease;
+            color: var(--text-tertiary);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        /* Grid layout for forensic reports */
+        .grid {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        @media (min-width: 768px) {
+            .grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+        
+        .bg-gray-800 {
+            background-color: var(--bg-tertiary);
+        }
+        
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+        
+        .p-4 {
+            padding: 1rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-gray-400 {
+            color: var(--text-tertiary);
+        }
+        
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        @media (max-width: 640px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .modern-button {
+                width: 100%;
+            }
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-quaternary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+        
+        /* Enhanced modern design */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        
+        .main-content {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .warning-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .risk-score-display {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        
+        .verdict-display {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .explanation-box {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .evidence-section {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .report-section {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="content-wrapper">
+        <div class="main-content">
+            <div class="card">
+                <!-- Header with gradient -->
+                <div class="header-gradient">
+                    <div class="warning-icon">⚠️</div>
+                    <h1 class="title">Security Warning</h1>
+                    <p class="subtitle">JellyPhish has flagged this website as potentially dangerous</p>
+                </div>
+
+                <!-- Main content -->
+                <div class="p-6">
+                    <!-- URL Display -->
+                    <div class="url-display">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-link mr-2"></i>
+                            <span>Suspicious URL</span>
+                        </div>
+                        <div id="suspiciousUrl" class="font-mono text-sm break-words text-gray-200 bg-gray-800 p-3 rounded"></div>
+                    </div>
+
+                    <!-- Risk Score -->
+                    <div class="risk-score-display">
+                        <div id="riskBadge" class="risk-badge">
+                            <span id="riskScore">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Verdict -->
+                    <div class="verdict-display">
+                        <h2 class="text-2xl font-bold text-white" id="finalVerdict">Analyzing...</h2>
+                    </div>
+
+                    <!-- AI Explanation -->
+                    <div class="explanation-box">
+                        <h3 class="section-title">
+                            <div class="section-icon bg-blue">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            Why was this site flagged?
+                        </h3>
+                        <p id="aiExplanation" class="text-gray-300 text-sm mt-3">
+                            Analyzing with AI...
+                        </p>
+                    </div>
+
+                    <!-- Technical Evidence Toggle -->
+                    <div class="evidence-section">
+                        <div class="section-header" id="toggleTechnicalEvidence">
+                            <h3 class="section-title">
+                                <div class="section-icon bg-gray">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                Technical Evidence
+                            </h3>
+                            <i class="fas fa-chevron-down chevron" id="chevronIcon"></i>
+                        </div>
+                        <div class="collapsible" id="technicalEvidenceContent">
+                            <div class="border-t border-gray-200 mt-3 pt-3">
+                                <ul id="technicalEvidenceList" class="space-y-3 text-sm">
+                                    <li class="text-gray-400 flex items-start">
+                                        <i class="fas fa-circle text-gray-400 text-xs mt-1.5 mr-2"></i>
+                                        <span>Loading technical details...</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- XAI Explanation Toggle -->
+                    <div class="evidence-section bg-yellow">
+                        <div class="section-header" id="toggleXAIExplanation">
+                            <h3 class="section-title">
+                                <div class="section-icon bg-yellow">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                Explainable AI Analysis
+                            </h3>
+                            <i class="fas fa-chevron-down chevron" id="xaiChevronIcon"></i>
+                        </div>
+                        <div class="collapsible" id="xaiExplanationContent">
+                            <div class="border-t border-yellow-200 mt-3 pt-3">
+                                <div id="xaiExplanationList" class="space-y-3 text-sm">
+                                    <p class="text-gray-400">Loading AI explanations...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="proceedBtn" class="modern-button btn-danger">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Proceed Anyway (Not Recommended)
+                        </button>
+                        <button id="backBtn" class="modern-button btn-secondary">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Go Back
+                        </button>
+                        <button id="downloadBtn" class="modern-button btn-primary">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Full Report
+                        </button>
+                    </div>
+
+                    <!-- Forensic Reports Section -->
+                    <div class="report-section">
+                        <h3 class="section-title">
+                            <div class="section-icon bg-blue">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            Forensic Reports
+                        </h3>
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-800 rounded-lg p-4 text-center">
+                                <h4 class="font-semibold mb-2">View Detailed Report</h4>
+                                <p class="text-sm text-gray-400 mb-3">Comprehensive forensic analysis</p>
+                                <button id="viewDetailedReportBtn" class="modern-button btn-primary w-full">
+                                    <i class="fas fa-file-pdf mr-2"></i>
+                                    View Report
+                                </button>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg p-4 text-center">
+                                <h4 class="font-semibold mb-2">PDF Report</h4>
+                                <p class="text-sm text-gray-400 mb-3">Portable document format</p>
+                                <button id="pdfReportBtn" class="modern-button btn-secondary w-full">
+                                    <i class="fas fa-file-pdf mr-2"></i>
+                                    Download PDF
+                                </button>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg p-4 text-center">
+                                <h4 class="font-semibold mb-2">JSON Data</h4>
+                                <p class="text-sm text-gray-400 mb-3">Raw forensic data</p>
+                                <button id="jsonDataBtn" class="modern-button btn-secondary w-full">
+                                    <i class="fas fa-file-code mr-2"></i>
+                                    Download JSON
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="footer">
+                        <p>Protected by JellyPhish AI/ML Security System</p>
+                        <p class="mt-1">Real-time phishing detection with blockchain verification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="blocked.js"></script>
+</body>
+</html>

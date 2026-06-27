@@ -1,0 +1,33 @@
+sequenceDiagram
+    participant User
+    participant Extension
+    participant LocalML
+    participant Backend
+    participant ExternalAPIs
+    participant Sandbox
+    participant Blockchain
+
+    User->>Extension: Clicks email link
+    Extension->>Extension: Captures email context
+    Extension->>LocalML: Quick local analysis
+    alt High Risk Locally
+        LocalML->>Extension: Block immediately
+        Extension->>User: Show blocking page
+    else
+        LocalML->>Backend: Send for deep analysis
+        Backend->>ExternalAPIs: Query threat intel
+        Backend->>Backend: Run ML models
+        Backend->>Sandbox: Execute suspicious URLs
+        Sandbox->>Backend: Return behavior analysis
+        Backend->>Backend: Generate risk score
+        alt Very High Risk
+            Backend->>Extension: Immediate block recommendation
+            Extension->>User: Show blocking overlay
+        else
+            Backend->>Extension: Return detailed analysis
+            Extension->>User: Show hover tooltip OR
+            Extension->>User: Allow navigation
+        end
+        Backend->>Backend: Generate forensic report
+        Backend->>Blockchain: Log report hash
+    end

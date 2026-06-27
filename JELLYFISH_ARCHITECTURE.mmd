@@ -1,0 +1,63 @@
+graph TB
+    subgraph "Frontend Layer"
+        A[Chrome Extension] --> B[Content Scripts]
+        B --> C[Email Auto-Scan]
+        B --> D[Email Click Listener]
+        B --> E[Hover Detector]
+        B --> F[Link Interceptor]
+    end
+
+    subgraph "Local Processing"
+        F --> G[Local ML Models]
+        G --> H[URL Classifier]
+        G --> I[NLP Detector]
+        G --> J[Performance Cache]
+    end
+
+    subgraph "Backend Communication"
+        K[Flask/FastAPI Backend]
+        L[External APIs]
+        M[Threat Intelligence]
+    end
+
+    subgraph "Analysis Pipeline"
+        N[Multi-Layered Analysis]
+        N --> O[URL Heuristics]
+        N --> P[NLP Models]
+        N --> Q[Vision Models]
+        N --> R[Graph ML]
+        N --> S[XAI Explainer]
+    end
+
+    subgraph "Execution & Verification"
+        T[Sandbox Execution]
+        U[Report Generation]
+        V[Blockchain Logging]
+    end
+
+    subgraph "Output & Visualization"
+        W[Alert System]
+        X[Dashboard UI]
+        Y[Forensic Reports]
+    end
+
+    A --> K
+    G --> K
+    K --> L
+    K --> M
+    L --> N
+    M --> N
+    N --> T
+    T --> U
+    U --> V
+    U --> W
+    U --> X
+    U --> Y
+
+    style A fill:#4285f4
+    style K fill:#34a853
+    style L fill:#fbbc04
+    style N fill:#ea4335
+    style T fill:#9c27b0
+    style U fill:#00acc1
+    style W fill:#ff9800

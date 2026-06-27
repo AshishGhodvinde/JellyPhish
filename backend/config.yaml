@@ -1,0 +1,27 @@
+# JellyPhish Configuration
+
+# Test contribution weights
+test_weights:
+  virustotal_aggregate: 30
+  openphish: 20
+  phishtank: 20
+  domain_age: 10
+  ssl_issues: 10
+  url_heuristics: 15
+  ml_model_url: 25
+  ml_model_text: 15
+  visual_similarity: 20
+  sandbox_behaviour: 40
+
+# Thresholds
+domain_age_threshold_days: 30
+url_heuristics_threshold: 50
+ml_model_threshold: 0.7
+visual_similarity_threshold: 0.7
+ssl_expiration_threshold_days: 7
+
+# API Keys (set in environment variables)
+# VIRUSTOTAL_API_KEY: your_api_key_here
+# GOOGLE_SAFE_BROWSING_KEY: your_api_key_here
+# OPENPHISH_API_KEY: your_api_key_here
+# GEMINI_API_KEY: your_api_key_here
